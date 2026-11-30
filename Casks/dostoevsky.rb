@@ -1,6 +1,6 @@
 cask "dostoevsky" do
-  version "1.0.2"
-  sha256 "5d6b30b38a874619c7eadc883ee30195586bd6fed5e7ed072f25662a2b2f5933"
+  version "1.1.0"
+  sha256 "88032db097de2ec6bd886b1f1e1ce1313f454f07e0ed357b7a44bb931032190e"
 
   url "https://github.com/meroving/dostoevsky/releases/download/v#{version}/Dostoevsky-#{version}.dmg"
   name "Dostoevsky"
@@ -12,6 +12,8 @@ cask "dostoevsky" do
     strategy :github_latest
   end
 
+  # The app updates itself (TECH-NOTES §14), so `brew upgrade` leaves it alone.
+  auto_updates true
   depends_on macos: :ventura
 
   app "Dostoevsky.app"
@@ -19,6 +21,7 @@ cask "dostoevsky" do
   # Only the .dmg build's own data. A sandboxed build's container isn't Homebrew's to remove.
   zap trash: [
     "~/Library/Application Support/Dostoevsky",
+    "~/Library/Caches/app.dostoevsky.Dostoevsky",
     "~/Library/Saved Application State/app.dostoevsky.Dostoevsky.savedState",
   ]
 end

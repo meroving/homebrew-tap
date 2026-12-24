@@ -1,6 +1,6 @@
 cask "dostoevsky" do
-  version "1.3.1"
-  sha256 "2ca3667d1cd6e64c4665a9205e6e25d039ef1d8e7719f1c1d2b914b3f438ad3a"
+  version "1.3.2"
+  sha256 "3089dc5ed810606ac04e7006ea15a42eea610dddd3c1f4f27a122244589dee17"
 
   url "https://github.com/meroving/dostoevsky/releases/download/v#{version}/Dostoevsky-#{version}.dmg"
   name "Dostoevsky"
